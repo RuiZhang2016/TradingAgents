@@ -6,6 +6,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Breaking changes within the 0.x line are called out explicitly.
 
+## [Unreleased]
+
+### Added
+
+- **Run Claude on a Pro/Max subscription.** New `claude-subscription` LLM
+  provider drives the entire agent workflow with your Claude subscription
+  quota instead of a metered `ANTHROPIC_API_KEY`. It authenticates the normal
+  Anthropic Messages API with a Claude Code OAuth token
+  (`CLAUDE_CODE_OAUTH_TOKEN`, minted via `claude setup-token`; falls back to
+  `ANTHROPIC_AUTH_TOKEN`), sending only an `Authorization: Bearer` header — no
+  `x-api-key` — plus the `anthropic-beta: oauth-2025-04-20` contract header and
+  the required Claude Code identity system block. Because it reuses the
+  `ChatAnthropic` stack, tool use, debates, and structured-output agents work
+  unchanged; the same Claude model catalog and effort control apply. Selectable
+  from the CLI provider menu (with a `claude setup-token` hint) and via
+  `llm_provider: "claude-subscription"`. Subscription usage is subject to
+  Anthropic's usage policies for Claude subscriptions and Claude Code.
+
 ## [0.2.5] — 2026-05-11
 
 ### Added

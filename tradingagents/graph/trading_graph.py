@@ -150,7 +150,9 @@ class TradingAgentsGraph:
             if reasoning_effort:
                 kwargs["reasoning_effort"] = reasoning_effort
 
-        elif provider == "anthropic":
+        elif provider in ("anthropic", "claude-subscription"):
+            # The subscription provider runs the same Claude models, so it
+            # honors the same effort control as the metered API provider.
             effort = self.config.get("anthropic_effort")
             if effort:
                 kwargs["effort"] = effort

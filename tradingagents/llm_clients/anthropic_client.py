@@ -46,8 +46,12 @@ class AnthropicClient(BaseLLMClient):
     def __init__(self, model: str, base_url: Optional[str] = None, **kwargs):
         super().__init__(model, base_url, **kwargs)
 
-    def get_llm(self) -> Any:
-        """Return configured ChatAnthropic instance."""
+    def _build_llm_kwargs(self) -> dict:
+        """Assemble the kwargs handed to ``ChatAnthropic``.
+
+        Shared with the subscription client so both honor the same
+        passthrough list, effort gate, and unknown-model warning.
+        """
         self.warn_if_unknown_model()
         llm_kwargs = {"model": self.model}
 
@@ -61,7 +65,11 @@ class AnthropicClient(BaseLLMClient):
                 continue
             llm_kwargs[key] = self.kwargs[key]
 
-        return NormalizedChatAnthropic(**llm_kwargs)
+        return llm_kwargs
+
+    def get_llm(self) -> Any:
+        """Return configured ChatAnthropic instance."""
+        return NormalizedChatAnthropic(**self._build_llm_kwargs())
 
     def validate_model(self) -> bool:
         """Validate model for Anthropic."""

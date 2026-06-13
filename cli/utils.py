@@ -282,6 +282,7 @@ def _llm_provider_table() -> list[tuple[str, str, str | None]]:
         ("OpenAI", "openai", "https://api.openai.com/v1"),
         ("Google", "google", None),
         ("Anthropic", "anthropic", "https://api.anthropic.com/"),
+        ("Claude (Subscription / Pro·Max)", "claude-subscription", "https://api.anthropic.com/"),
         ("xAI", "xai", "https://api.x.ai/v1"),
         ("DeepSeek", "deepseek", "https://api.deepseek.com"),
         ("Qwen", "qwen", "https://dashscope-intl.aliyuncs.com/compatible-mode/v1"),
@@ -522,6 +523,15 @@ def ensure_api_key(provider: str) -> Optional[str]:
     console.print(
         f"\n[yellow]{env_var} is not set in your environment.[/yellow]"
     )
+    # The subscription provider uses a Claude Code OAuth token rather than a
+    # billed API key — tell the user exactly how to mint one.
+    if provider.lower() == "claude-subscription":
+        console.print(
+            "[cyan]This runs the agents on your Claude Pro/Max subscription.\n"
+            "Generate a token by running [bold]claude setup-token[/bold] "
+            "(requires the Claude Code CLI and an active subscription), then "
+            "paste it below.[/cyan]"
+        )
     key = questionary.password(
         f"Paste your {env_var} (will be saved to .env):",
         style=questionary.Style([

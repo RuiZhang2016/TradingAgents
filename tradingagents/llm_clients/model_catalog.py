@@ -8,6 +8,25 @@ ModelOption = Tuple[str, str]
 ProviderModeOptions = Dict[str, Dict[str, List[ModelOption]]]
 
 
+# Shared Claude model list. Used by both the metered ``anthropic`` provider
+# (ANTHROPIC_API_KEY) and the ``claude-subscription`` provider, which runs the
+# very same models on a Claude Pro/Max subscription via a Claude Code OAuth
+# token. Keeping one source means a new Claude release is added in one place.
+_ANTHROPIC_MODELS: Dict[str, List[ModelOption]] = {
+    "quick": [
+        ("Claude Sonnet 4.6 - Best speed and intelligence balance", "claude-sonnet-4-6"),
+        ("Claude Haiku 4.5 - Fastest with near-frontier intelligence", "claude-haiku-4-5"),
+        ("Claude Sonnet 4.5 - High-performance for agents and coding", "claude-sonnet-4-5"),
+    ],
+    "deep": [
+        ("Claude Opus 4.8 - Latest frontier, agentic coding and reasoning", "claude-opus-4-8"),
+        ("Claude Opus 4.7 - Previous frontier, long-running agents", "claude-opus-4-7"),
+        ("Claude Opus 4.6 - Frontier intelligence, agents and coding", "claude-opus-4-6"),
+        ("Claude Sonnet 4.6 - Best speed and intelligence balance", "claude-sonnet-4-6"),
+    ],
+}
+
+
 # Shared model list for GLM via Z.AI (international) and BigModel (China).
 # Source: docs.z.ai (GLM Coding Plan supported models + LLM guides).
 # All GLM 4.7+ entries support thinking mode via thinking={"type":"enabled"}.
@@ -88,19 +107,10 @@ MODEL_OPTIONS: ProviderModeOptions = {
             ("GPT-5.5 Pro - Most capable, expensive ($30/$180 per 1M tokens)", "gpt-5.5-pro"),
         ],
     },
-    "anthropic": {
-        "quick": [
-            ("Claude Sonnet 4.6 - Best speed and intelligence balance", "claude-sonnet-4-6"),
-            ("Claude Haiku 4.5 - Fastest with near-frontier intelligence", "claude-haiku-4-5"),
-            ("Claude Sonnet 4.5 - High-performance for agents and coding", "claude-sonnet-4-5"),
-        ],
-        "deep": [
-            ("Claude Opus 4.8 - Latest frontier, agentic coding and reasoning", "claude-opus-4-8"),
-            ("Claude Opus 4.7 - Previous frontier, long-running agents", "claude-opus-4-7"),
-            ("Claude Opus 4.6 - Frontier intelligence, agents and coding", "claude-opus-4-6"),
-            ("Claude Sonnet 4.6 - Best speed and intelligence balance", "claude-sonnet-4-6"),
-        ],
-    },
+    # Anthropic Claude: same models whether billed per-token (anthropic) or
+    # run on a subscription (claude-subscription), so both share one list.
+    "anthropic": _ANTHROPIC_MODELS,
+    "claude-subscription": _ANTHROPIC_MODELS,
     "google": {
         "quick": [
             ("Gemini 3.5 Flash - Latest, frontier agentic + coding (GA)", "gemini-3.5-flash"),

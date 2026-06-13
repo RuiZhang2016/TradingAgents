@@ -153,6 +153,20 @@ export OPENROUTER_API_KEY=...      # OpenRouter
 export ALPHA_VANTAGE_API_KEY=...   # Alpha Vantage
 ```
 
+#### Run Claude on your subscription (no per-token API key)
+
+Pick the **Claude (Subscription / Pro·Max)** provider (`llm_provider: "claude-subscription"`) to drive the whole agent workflow with your existing Claude Pro/Max subscription quota instead of a metered `ANTHROPIC_API_KEY`. It runs the same Claude models through the normal Messages API, so tool use, debates, and structured-output agents all behave identically — only the billing source changes.
+
+```bash
+# 1. Install the Claude Code CLI and log in with your Claude subscription.
+# 2. Mint a long-lived OAuth token for headless use:
+claude setup-token
+# 3. Export it (or paste it when the CLI prompts; it is saved to .env):
+export CLAUDE_CODE_OAUTH_TOKEN=...   # Claude subscription (Pro/Max), no metered key
+```
+
+The CLI's provider menu offers this option right below "Anthropic". Token lookup falls back to `ANTHROPIC_AUTH_TOKEN` if `CLAUDE_CODE_OAUTH_TOKEN` is unset. Subscription usage is subject to [Anthropic's usage policies](https://www.anthropic.com/legal/aup) for Claude subscriptions and Claude Code.
+
 For enterprise providers (e.g. Azure OpenAI, AWS Bedrock), copy `.env.enterprise.example` to `.env.enterprise` and fill in your credentials.
 
 For local models, configure Ollama with `llm_provider: "ollama"`. The default endpoint is `http://localhost:11434/v1`; set `OLLAMA_BASE_URL` to point at a remote `ollama-serve`. Pull models with `ollama pull <name>`, and pick "Custom model ID" in the CLI for any model not listed by default.
@@ -199,7 +213,7 @@ An interface will appear showing results as they load, letting you track the age
 
 ### Implementation Details
 
-We built TradingAgents with LangGraph to ensure flexibility and modularity. The framework supports multiple LLM providers: OpenAI, Google, Anthropic, xAI, DeepSeek, Qwen (Alibaba DashScope, international and China endpoints), GLM (Zhipu), MiniMax (global + China), OpenRouter, Ollama for local models, and Azure OpenAI for enterprise.
+We built TradingAgents with LangGraph to ensure flexibility and modularity. The framework supports multiple LLM providers: OpenAI, Google, Anthropic, Claude on a Pro/Max subscription (`claude-subscription`), xAI, DeepSeek, Qwen (Alibaba DashScope, international and China endpoints), GLM (Zhipu), MiniMax (global + China), OpenRouter, Ollama for local models, and Azure OpenAI for enterprise.
 
 ### Python Usage
 
@@ -223,7 +237,7 @@ from tradingagents.graph.trading_graph import TradingAgentsGraph
 from tradingagents.default_config import DEFAULT_CONFIG
 
 config = DEFAULT_CONFIG.copy()
-config["llm_provider"] = "openai"        # openai, google, anthropic, xai, deepseek, qwen, qwen-cn, glm, glm-cn, minimax, minimax-cn, openrouter, ollama, azure
+config["llm_provider"] = "openai"        # openai, google, anthropic, claude-subscription, xai, deepseek, qwen, qwen-cn, glm, glm-cn, minimax, minimax-cn, openrouter, ollama, azure
 config["deep_think_llm"] = "gpt-5.5"     # Model for complex reasoning
 config["quick_think_llm"] = "gpt-5.4-mini" # Model for quick tasks
 config["max_debate_rounds"] = 2

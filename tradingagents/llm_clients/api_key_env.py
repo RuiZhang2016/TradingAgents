@@ -17,6 +17,9 @@ from typing import Optional
 PROVIDER_API_KEY_ENV: dict[str, Optional[str]] = {
     "openai":     "OPENAI_API_KEY",
     "anthropic":  "ANTHROPIC_API_KEY",
+    # Runs on a Claude Pro/Max subscription via a Claude Code OAuth token
+    # (mint with `claude setup-token`), not a metered API key.
+    "claude-subscription": "CLAUDE_CODE_OAUTH_TOKEN",
     "google":     "GOOGLE_API_KEY",
     "azure":      "AZURE_OPENAI_API_KEY",
     "xai":        "XAI_API_KEY",
