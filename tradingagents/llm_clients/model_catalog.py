@@ -17,6 +17,7 @@ _ANTHROPIC_MODELS: Dict[str, List[ModelOption]] = {
         ("Claude Sonnet 4.6 - Best speed and intelligence balance", "claude-sonnet-4-6"),
         ("Claude Haiku 4.5 - Fastest with near-frontier intelligence", "claude-haiku-4-5"),
         ("Claude Sonnet 4.5 - High-performance for agents and coding", "claude-sonnet-4-5"),
+        ("Claude Opus 4.8 - Frontier quality for quick agents too (slower)", "claude-opus-4-8"),
     ],
     "deep": [
         ("Claude Opus 4.8 - Latest frontier, agentic coding and reasoning", "claude-opus-4-8"),
