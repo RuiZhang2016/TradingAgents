@@ -32,7 +32,9 @@ from tradingagents.llm_clients.model_catalog import get_model_options
 
 
 PROVIDER = "claude-subscription"
-TOKEN = "sk-ant-oat01-UNITTEST"
+# Deliberately does NOT use the real ``sk-ant-oat01-`` OAuth-token prefix so
+# secret scanners / push protection never flag this fixture as a live token.
+TOKEN = "oauth-test-token-UNITTEST"
 
 
 @pytest.fixture(autouse=True)
